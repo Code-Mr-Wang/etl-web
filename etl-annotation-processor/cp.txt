@@ -1,0 +1,1 @@
+D:\apache-maven-3.9.14\maven-repository\com\etl\etl-spi\3.0.0\etl-spi-3.0.0.jar;D:\apache-maven-3.9.14\maven-repository\com\google\code\gson\gson\2.10.1\gson-2.10.1.jar

@@ -1,0 +1,2 @@
+import{j as u}from"./index-C7MpXvxt.js";import{r as t}from"./router-vendor-CxHm7wiy.js";function f({toast:e,type:i="info",onDone:s}){const r=t.useRef(),c=t.useCallback(s,[s]);return t.useEffect(()=>(r.current&&clearTimeout(r.current),e&&(r.current=setTimeout(c,2500)),()=>{r.current&&clearTimeout(r.current)}),[e,c]),u.jsx("div",{id:"toast",className:`toast ${i} ${e?"show":""}`,children:e})}export{f as T};
+//# sourceMappingURL=Toast-BF8BvWWm.js.map

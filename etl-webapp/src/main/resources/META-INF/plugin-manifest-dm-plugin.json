@@ -1,0 +1,290 @@
+{
+  "id": "dm-plugin",
+  "version": "2.0.0",
+  "displayName": "达梦数据库",
+  "description": "达梦（DM）数据库读写插件，支持作为 ETL 输入源读取数据和作为输出目标写入数据。连接驱动：dm.jdbc.driver.DmDriver",
+  "pluginClass": "com.etl.core.plugin.DmPlugin",
+  "roles": [
+    "SOURCE",
+    "SINK"
+  ],
+  "role": "SOURCE",
+  "ui": {
+    "iconKey": "dm_db",
+    "category": "数据库",
+    "color": "#E65100"
+  },
+  "ports": {
+    "minInputs": 0,
+    "maxInputs": 1,
+    "minOutputs": 0,
+    "maxOutputs": 1
+  },
+  "permissions": [
+    "JDBC"
+  ],
+  "dependencies": [],
+  "configSchema": {
+    "fields": [
+      {
+        "name": "mode",
+        "label": "运行模式",
+        "type": "ENUM",
+        "required": true,
+        "defaultValue": "source",
+        "placeholder": "选择作为数据源还是输出目标",
+        "group": "basic",
+        "options": [
+          {
+            "label": "数据源（读取）",
+            "value": "source"
+          },
+          {
+            "label": "输出目标（写入）",
+            "value": "sink"
+          }
+        ]
+      },
+      {
+        "name": "host",
+        "label": "主机地址",
+        "type": "STRING",
+        "required": true,
+        "defaultValue": "127.0.0.1",
+        "placeholder": "达梦数据库服务器 IP 或主机名",
+        "group": "basic"
+      },
+      {
+        "name": "port",
+        "label": "端口号",
+        "type": "INTEGER",
+        "required": true,
+        "defaultValue": 5236,
+        "group": "basic"
+      },
+      {
+        "name": "database",
+        "label": "数据库名",
+        "type": "STRING",
+        "required": false,
+        "placeholder": "达梦数据库实例名（可选，如未指定则使用默认库）",
+        "group": "basic"
+      },
+      {
+        "name": "username",
+        "label": "用户名",
+        "type": "STRING",
+        "required": true,
+        "placeholder": "数据库登录用户名",
+        "group": "basic"
+      },
+      {
+        "name": "password",
+        "label": "密码",
+        "type": "PASSWORD",
+        "required": true,
+        "placeholder": "数据库登录密码",
+        "group": "basic",
+        "secretKey": true
+      },
+      {
+        "name": "driverClass",
+        "label": "JDBC驱动类",
+        "type": "STRING",
+        "required": true,
+        "defaultValue": "dm.jdbc.driver.DmDriver",
+        "placeholder": "达梦 JDBC 驱动全限定类名",
+        "group": "basic"
+      },
+      {
+        "name": "jarPath",
+        "label": "驱动JAR路径",
+        "type": "STRING",
+        "required": false,
+        "placeholder": "达梦 JDBC 驱动 JAR 文件路径（如已加入 classpath 可留空）",
+        "group": "basic"
+      },
+      {
+        "name": "querySql",
+        "label": "查询SQL",
+        "type": "TEXT_AREA",
+        "required": true,
+        "placeholder": "SELECT * FROM SCHEMA.TABLE_NAME WHERE condition",
+        "group": "source_query",
+        "conditional": {
+          "field": "mode",
+          "operator": "eq",
+          "value": "source"
+        }
+      },
+      {
+        "name": "queryTimeout",
+        "label": "查询超时(秒)",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 300,
+        "group": "source_query",
+        "conditional": {
+          "field": "mode",
+          "operator": "eq",
+          "value": "source"
+        }
+      },
+      {
+        "name": "targetTable",
+        "label": "目标表名",
+        "type": "STRING",
+        "required": true,
+        "placeholder": "SCHEMA.TARGET_TABLE",
+        "group": "sink_target",
+        "conditional": {
+          "field": "mode",
+          "operator": "eq",
+          "value": "sink"
+        }
+      },
+      {
+        "name": "writeMode",
+        "label": "写入模式",
+        "type": "ENUM",
+        "required": false,
+        "defaultValue": "insert",
+        "group": "sink_target",
+        "options": [
+          {
+            "label": "INSERT（追加）",
+            "value": "insert"
+          },
+          {
+            "label": "MERGE（合并）",
+            "value": "merge"
+          },
+          {
+            "label": "TRUNCATE+INSERT（覆盖）",
+            "value": "truncate_insert"
+          }
+        ],
+        "conditional": {
+          "field": "mode",
+          "operator": "eq",
+          "value": "sink"
+        }
+      },
+      {
+        "name": "mergeKeys",
+        "label": "MERGE 匹配键",
+        "type": "STRING",
+        "required": false,
+        "placeholder": "逗号分隔的主键列名，如: ID,CODE（仅 MERGE 模式需要）",
+        "group": "sink_target",
+        "conditional": {
+          "field": "writeMode",
+          "operator": "eq",
+          "value": "merge"
+        }
+      },
+      {
+        "name": "truncateBeforeWrite",
+        "label": "写入前清空表",
+        "type": "BOOLEAN",
+        "required": false,
+        "defaultValue": false,
+        "group": "sink_target",
+        "conditional": {
+          "field": "mode",
+          "operator": "eq",
+          "value": "sink"
+        }
+      },
+      {
+        "name": "batchSize",
+        "label": "批次大小",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 1000,
+        "group": "advanced"
+      },
+      {
+        "name": "connectionTimeout",
+        "label": "连接超时(秒)",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 30,
+        "group": "advanced"
+      },
+      {
+        "name": "fetchSize",
+        "label": "JDBC Fetch Size",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 500,
+        "placeholder": "JDBC Statement fetchSize，影响读取性能",
+        "group": "advanced"
+      },
+      {
+        "name": "maxRetries",
+        "label": "最大重试次数",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 3,
+        "group": "advanced"
+      },
+      {
+        "name": "usePool",
+        "label": "启用连接池",
+        "type": "BOOLEAN",
+        "required": false,
+        "defaultValue": true,
+        "group": "advanced"
+      },
+      {
+        "name": "poolMaxSize",
+        "label": "连接池最大连接数",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 10,
+        "group": "advanced",
+        "conditional": {
+          "field": "usePool",
+          "operator": "eq",
+          "value": "true"
+        }
+      },
+      {
+        "name": "poolMinIdle",
+        "label": "连接池最小空闲连接",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 2,
+        "group": "advanced",
+        "conditional": {
+          "field": "usePool",
+          "operator": "eq",
+          "value": "true"
+        }
+      }
+    ],
+    "groups": [
+      {
+        "name": "basic",
+        "label": "basic",
+        "collapsed": false
+      },
+      {
+        "name": "source_query",
+        "label": "source_query",
+        "collapsed": false
+      },
+      {
+        "name": "sink_target",
+        "label": "sink_target",
+        "collapsed": false
+      },
+      {
+        "name": "advanced",
+        "label": "advanced",
+        "collapsed": true
+      }
+    ]
+  }
+}

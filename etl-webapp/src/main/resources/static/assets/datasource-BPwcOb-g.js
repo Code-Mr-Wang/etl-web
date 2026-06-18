@@ -1,0 +1,2 @@
+const i=[{key:"database",label:"数据库",emoji:"🗄️"},{key:"server",label:"服务器",emoji:"🖥️"},{key:"cloud",label:"云",emoji:"☁️"},{key:"file",label:"文件",emoji:"📁"},{key:"api",label:"API",emoji:"🔌"},{key:"email",label:"邮件",emoji:"📧"},{key:"mq",label:"消息队列",emoji:"📨"},{key:"excel",label:"Excel",emoji:"📊"},{key:"custom",label:"自定义",emoji:"⚙️"}];function o(l){if(!l)return"🗄️";const e=i.find(a=>a.key===l);return(e==null?void 0:e.emoji)??"🗄️"}export{i as D,o as g};
+//# sourceMappingURL=datasource-BPwcOb-g.js.map

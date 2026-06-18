@@ -1,0 +1,84 @@
+{
+  "id": "jdbc-source",
+  "version": "2.0.0",
+  "displayName": "JDBC数据源",
+  "description": "从关系数据库（达梦/MySQL/H2等）读取数据",
+  "pluginClass": "com.etl.core.plugin.JdbcSourcePlugin",
+  "role": "SOURCE",
+  "ui": {
+    "iconKey": "jdbc_source",
+    "category": "数据库",
+    "color": "#4CAF50"
+  },
+  "ports": {
+    "minInputs": 0,
+    "maxInputs": 0,
+    "minOutputs": 1,
+    "maxOutputs": 1
+  },
+  "permissions": [
+    "JDBC"
+  ],
+  "dependencies": [],
+  "configSchema": {
+    "fields": [
+      {
+        "name": "dbType",
+        "label": "数据库名",
+        "type": "ENUM",
+        "required": true,
+        "group": "basic",
+        "options": [
+          {
+            "label": "H2",
+            "value": "h2"
+          },
+          {
+            "label": "MySQL",
+            "value": "mysql"
+          },
+          {
+            "label": "达梦",
+            "value": "dm"
+          }
+        ]
+      },
+      {
+        "name": "sql",
+        "label": "SQL查询",
+        "type": "TEXT_AREA",
+        "required": true,
+        "placeholder": "SELECT * FROM table_name",
+        "group": "basic"
+      },
+      {
+        "name": "batchSize",
+        "label": "批次大小",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 1000,
+        "group": "advanced"
+      },
+      {
+        "name": "timeout",
+        "label": "超时时间(秒)",
+        "type": "INTEGER",
+        "required": false,
+        "defaultValue": 30,
+        "group": "advanced"
+      }
+    ],
+    "groups": [
+      {
+        "name": "basic",
+        "label": "basic",
+        "collapsed": false
+      },
+      {
+        "name": "advanced",
+        "label": "advanced",
+        "collapsed": true
+      }
+    ]
+  }
+}

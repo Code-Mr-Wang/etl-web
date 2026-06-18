@@ -1,0 +1,54 @@
+# 达梦（DM）数据库配置
+# 默认激活（application.yml 中 spring.profiles.active=dm）
+#
+# 加密密钥通过环境变量传入：
+#   JASYPT_ENCRYPTOR_PASSWORD=EtlWeb@2024Secret!
+#
+# 使用本地达梦数据库，用户 ETL_TOOL
+server:
+  port: 9095
+
+spring:
+  datasource:
+    url: jdbc:dm://localhost:5236
+    username: ETL_TOOL
+    password: ENC(mZzbQQqSNfSw9ZiGbkWAFPxk1AWohKb5)
+    driver-class-name: dm.jdbc.driver.DmDriver
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 30000
+      idle-timeout: 300000
+      max-lifetime: 600000
+
+  jpa:
+    database-platform: com.etl.webapp.config.DmDialect
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    show-sql: false
+
+  h2:
+    console:
+      enabled: false
+
+  # Jasypt 加密配置（无默认值，未设置环境变量会快速失败）
+  jasypt:
+    encryptor:
+      password: ${JASYPT_ENCRYPTOR_PASSWORD}
+      algorithm: PBEWithMD5AndTripleDES
+
+etl:
+  plugins-dir: ./plugins
+  executor:
+    max-concurrency: 4
+    layer-timeout-seconds: 600
+
+logging:
+  level:
+    com.etl: INFO
+    org.hibernate.SQL: WARN
