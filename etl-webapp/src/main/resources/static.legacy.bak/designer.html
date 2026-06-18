@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ETL 管道设计器</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" href="/favicon.ico">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/vendor/reactflow.style.css">
+</head>
+<body>
+<div id="root"></div>
+
+<!-- 依赖：React → ReactDOM → htm → ReactFlow（按依赖顺序加载） -->
+<script src="/vendor/react.production.min.js"></script>
+<script src="/vendor/react-dom.production.min.js"></script>
+<script src="/vendor/htm.min.js"></script>
+<script src="/vendor/reactflow.production.min.js"></script>
+
+<!-- 登录检查 + 工具栏用户信息 -->
+<script>
+(function() {
+  'use strict';
+  var token = sessionStorage.getItem('etl_token');
+  var user = sessionStorage.getItem('etl_user');
+  if (!token) { window.location.href = '/'; return; }
+
+  // 等待 React 渲染完成后在工具栏追加用户信息
+  var waitForToolbar = setInterval(function() {
+    var toolbar = document.querySelector('.toolbar');
+    if (toolbar) {
+      clearInterval(waitForToolbar);
+      var authBar = document.createElement('div');
+      authBar.className = 'auth-bar';
+      authBar.innerHTML = '👤 ' + (user || '未知用户') +
+        ' <button class="logout-btn" onclick="handleLogout()">退出</button>';
+      toolbar.appendChild(authBar);
+    }
+  }, 500);
+
+  window.handleLogout = function() {
+    var t = sessionStorage.getItem('etl_token');
+    sessionStorage.removeItem('etl_token');
+    sessionStorage.removeItem('etl_user');
+    if (t) {
+      fetch('/api/auth/logout', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + t }
+      }).finally(function() { window.location.href = '/'; });
+    } else {
+      window.location.href = '/';
+    }
+  };
+})();
+</script>
+
+<!-- 主应用 -->
+<script>
+  // 调试：确认 React 等全局变量是否已加载
+  console.log('[DEBUG] React:', typeof window.React, window.React && window.React.version);
+  console.log('[DEBUG] ReactDOM:', typeof window.ReactDOM);
+  console.log('[DEBUG] htm:', typeof window.htm);
+  console.log('[DEBUG] ReactFlow:', typeof window.ReactFlow);
+</script>
+<script src="/app.js"></script>
+</body>
+</html>

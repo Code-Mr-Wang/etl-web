@@ -1,0 +1,63 @@
+{
+  "id": "excel-sink",
+  "version": "2.0.0",
+  "displayName": "Excel输出",
+  "description": "将结果写入 Excel (.xlsx) 文件",
+  "pluginClass": "com.etl.core.plugin.ExcelSinkPlugin",
+  "role": "SINK",
+  "ui": {
+    "iconKey": "excel_sink",
+    "category": "文件",
+    "color": "#F44336"
+  },
+  "ports": {
+    "minInputs": 1,
+    "maxInputs": 1,
+    "minOutputs": 0,
+    "maxOutputs": 0
+  },
+  "permissions": [
+    "FILE_WRITE"
+  ],
+  "dependencies": [],
+  "configSchema": {
+    "fields": [
+      {
+        "name": "outputPath",
+        "label": "输出路径",
+        "type": "STRING",
+        "required": true,
+        "placeholder": "output/result.xlsx",
+        "group": "basic"
+      },
+      {
+        "name": "sheetName",
+        "label": "Sheet名称",
+        "type": "STRING",
+        "required": false,
+        "defaultValue": "Sheet1",
+        "group": "basic"
+      },
+      {
+        "name": "includeHeader",
+        "label": "包含表头",
+        "type": "BOOLEAN",
+        "required": false,
+        "defaultValue": true,
+        "group": "advanced"
+      }
+    ],
+    "groups": [
+      {
+        "name": "basic",
+        "label": "basic",
+        "collapsed": false
+      },
+      {
+        "name": "advanced",
+        "label": "advanced",
+        "collapsed": true
+      }
+    ]
+  }
+}

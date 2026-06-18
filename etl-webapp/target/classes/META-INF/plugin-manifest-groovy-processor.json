@@ -1,0 +1,42 @@
+{
+  "id": "groovy-processor",
+  "version": "2.0.0",
+  "displayName": "Groovy脚本处理器",
+  "description": "使用 Groovy 脚本自定义数据处理逻辑",
+  "pluginClass": "com.etl.core.plugin.GroovyProcessorPlugin",
+  "role": "PROCESSOR",
+  "ui": {
+    "iconKey": "groovy_processor",
+    "category": "脚本",
+    "color": "#2196F3"
+  },
+  "ports": {
+    "minInputs": 1,
+    "maxInputs": 1,
+    "minOutputs": 1,
+    "maxOutputs": 1
+  },
+  "permissions": [
+    "EXEC"
+  ],
+  "dependencies": [],
+  "configSchema": {
+    "fields": [
+      {
+        "name": "script",
+        "label": "Groovy 脚本",
+        "type": "TEXT_AREA",
+        "required": true,
+        "placeholder": "// 输入变量: batch (List\u003cMap\u003e)\n// 返回值: List\u003cMap\u003e\nreturn batch.collect { it }",
+        "group": "basic"
+      }
+    ],
+    "groups": [
+      {
+        "name": "basic",
+        "label": "basic",
+        "collapsed": false
+      }
+    ]
+  }
+}

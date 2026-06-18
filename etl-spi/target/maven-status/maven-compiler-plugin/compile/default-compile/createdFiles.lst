@@ -1,0 +1,7 @@
+com\etl\spi\enums\FieldType.class
+com\etl\spi\annotations\Plugin.class
+com\etl\spi\enums\Role.class
+com\etl\spi\enums\Permission.class
+com\etl\spi\lifecycle\PluginLifecycle.class
+com\etl\spi\provider\OptionsProvider.class
+com\etl\spi\annotations\ConfigField.class
